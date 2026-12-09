@@ -11,5 +11,12 @@ data "aws_ec2_instance_type_offerings" "ec2_instance_type_offerings_lookup" {
       values = filter.value.values
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
